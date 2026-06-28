@@ -6,7 +6,13 @@ from PIL import Image
 
 TOKEN = os.getenv("DISCORD_BOT_TOKEN")
 
-bot = commands.Bot(command_prefix=".", intents=discord.Intents.default())
+if not TOKEN:
+    raise SystemExit("DISCORD_BOT_TOKEN is not set. Add it in Railway → Settings → Variables.")
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix=".", intents=intents)
 
 @bot.event
 async def on_ready():
